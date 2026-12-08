@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOME CHEF | Authentic, Made at Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home')"><span class="brand-mark">H</span><span>HOME CHEF<small>MADE WITH HOME. SERVED WITH LOVE.</small></span></a>
+  <nav><a href="#" onclick="showPage('home')">Discover</a><a href="#" onclick="showPage('chefs')">Our chefs</a><a href="#" onclick="showPage('orders')">My orders</a></nav>
+  <div class="nav-actions"><span id="welcome"></span><button class="btn btn-outline" id="authButton" onclick="showPage('login')">Login</button><button class="btn btn-dark" id="joinButton" onclick="showPage('register')">Join as chef</button><button class="btn btn-outline hidden" id="logoutButton" onclick="logout()">Logout</button></div>
+</header>
+
+<main>
+<section id="homePage" class="page">
+  <div class="hero">
+    <div class="hero-copy"><span class="eyebrow">A TASTE OF HOME, WHEREVER YOU ARE</span>
+      <h1>Good food.<br><em>Made with heart.</em></h1>
+      <p>Discover authentic South Indian dishes, lovingly prepared by talented home chefs in your community.</p>
+      <div class="hero-actions"><button class="btn btn-gold" onclick="showPage('chefs')">Explore home chefs <span>↗</span></button><button class="text-button" onclick="showPage('register')">Share your cooking →</button></div>
+      <div class="hero-note"><span>✦</span> Homemade · Local · Full of flavour</div>
+    </div>
+    <div class="hero-image"><div class="image-caption"><span>THE ART OF HOMEMADE</span><strong>Tradition on every plate</strong></div></div>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Find your next favourite</h2></div><button class="text-button" onclick="showPage('chefs')">View all chefs →</button></div>
+  <div id="featuredFoods" class="food-grid"></div>
+  <div class="join-banner"><div><span class="eyebrow">YOUR KITCHEN, YOUR BUSINESS</span><h2>Turn your passion into<br>something beautiful.</h2><p>Build your own chef profile and welcome customers to your menu.</p></div><button class="btn btn-gold" onclick="showPage('register')">Become a home chef ↗</button></div>
+</section>
+
+<section id="chefsPage" class="page hidden">
+  <div class="page-intro"><span class="eyebrow">THE PEOPLE BEHIND THE PLATE</span><h1>Meet our home chefs</h1><p>Explore local cooks and the dishes they prepare with care.</p></div>
+  <div class="search-row"><input id="chefSearch" placeholder="Search chef name or speciality..." oninput="renderChefs()"><button class="btn btn-dark" onclick="renderChefs()">Search</button></div>
+  <div id="chefGrid" class="chef-grid"></div>
+</section>
+
+<section id="chefDetailPage" class="page hidden"><div id="chefDetail"></div></section>
+
+<section id="loginPage" class="page hidden auth-page">
+  <div class="auth-photo"></div><form class="auth-card" onsubmit="login(event)"><span class="eyebrow">WELCOME BACK</span><h1>Come on in.</h1><p>Login to discover homemade goodness.</p>
+    <label>Email address<input id="loginEmail" type="email" required placeholder="you@example.com"></label>
+    <label>Password<input id="loginPassword" type="password" required placeholder="Your password"></label>
+    <button class="btn btn-dark full">Login to HOME CHEF</button><p class="form-foot">New here? <a href="#" onclick="showPage('register')">Create an account</a></p><div id="loginMessage" class="message"></div>
+  </form>
+</section>
+
+<section id="registerPage" class="page hidden">
+  <div class="page-intro"><span class="eyebrow">BECOME PART OF OUR TABLE</span><h1>Create your account</h1><p>Join as a customer or introduce your home kitchen to the community.</p></div>
+  <form class="form-card" onsubmit="register(event)">
+    <div class="role-choice"><label><input type="radio" name="role" value="customer" checked onchange="toggleChefFields()"> Customer</label><label><input type="radio" name="role" value="chef" onchange="toggleChefFields()"> HomeChef</label></div>
+    <div class="form-grid"><label>Full name<input id="regName" required placeholder="Your name"></label><label>Email address<input id="regEmail" type="email" required placeholder="you@example.com"></label><label>Contact number<input id="regPhone" required placeholder="Mobile number"></label><label>Password<input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters"></label></div>
+    <div id="chefFields" class="hidden"><h3>Your home chef profile</h3><div class="form-grid"><label>Qualifications<input id="qualification" placeholder="Cooking course, certification, etc."></label><label>Experience<input id="experience" placeholder="e.g. 5 years"></label><label>Kitchen location / address<input id="address" placeholder="Area, city"></label><label>About your cooking<textarea id="bio" placeholder="Tell customers about your food and speciality"></textarea></label></div></div>
+    <button class="btn btn-dark">Create account</button><div id="registerMessage" class="message"></div><p class="form-foot">Already registered? <a href="#" onclick="showPage('login')">Login</a></p>
+  </form>
+</section>
+
+<section id="dashboardPage" class="page hidden"><div class="page-intro"><span class="eyebrow">YOUR HOME KITCHEN</span><h1>Chef dashboard</h1><p>Manage your menu and keep track of customer orders.</p></div>
+  <div class="dashboard-grid"><form class="panel" onsubmit="addFood(event)"><h2>Add a menu item</h2><label>Dish name<input id="foodName" required placeholder="e.g. Mini idli"></label><label>Description<input id="foodDescription" placeholder="A little about this dish"></label><div class="form-grid"><label>Category<select id="foodCategory"><option>South Indian</option><option>Breakfast</option><option>Meals</option><option>Snacks</option><option>Sweets</option><option>Desserts</option></select></label><label>Price (₹)<input id="foodPrice" type="number" min="1" step="0.01" required></label></div><label>Food image URL<input id="foodImage" placeholder="https://..."></label><button class="btn btn-dark">Add to my menu</button><div id="foodMessage" class="message"></div></form>
+  <div class="panel"><h2>Your menu</h2><div id="myMenu"></div></div></div>
+  <div class="panel order-panel"><h2>Incoming orders</h2><div id="chefOrders"></div></div>
+</section>
+
+<section id="ordersPage" class="page hidden"><div class="page-intro"><span class="eyebrow">YOUR TABLE, YOUR ORDERS</span><h1>Order history</h1><p>Keep up with your homemade food orders.</p></div><div id="orderHistory" class="panel"></div></section>
+</main>
+
+<aside id="cartDrawer" class="cart-drawer hidden"><div class="cart-head"><h2>Your basket</h2><button onclick="closeCart()" class="icon-button">✕</button></div><div id="cartItems"></div><label>Delivery address<textarea id="deliveryAddress" placeholder="Enter your complete delivery address"></textarea></label><div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div><button class="btn btn-dark full" onclick="placeOrder()">Place order</button><div id="cartMessage" class="message"></div></aside>
+<button id="cartFab" class="cart-fab hidden" onclick="openCart()">Basket <span id="cartCount">0</span></button>
+<div id="toast" class="toast"></div>
+<footer><div class="brand"><span class="brand-mark">H</span><span>HOME CHEF<small>MADE WITH HOME. SERVED WITH LOVE.</small></span></div><p>Celebrating local kitchens and the people who make them special.</p><small>© 2026 HOME CHEF Marketplace</small></footer>
+<script src="/static/app.js"></script>
+</body></html>
